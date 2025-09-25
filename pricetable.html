@@ -127,18 +127,27 @@
             animation: fadeInUp 1s ease 0.5s both;
         }
 
+        /* FIXED: Equal height cards and aligned buttons */
+        .pricing-card-wrapper {
+            height: 100%;
+            display: flex;
+        }
+
         .pricing-card {
             background: var(--glass-bg);
             backdrop-filter: blur(20px);
             border: 2px solid var(--glass-border);
             border-radius: 30px;
-            padding: 3rem 2rem;
+            padding: 3rem 2rem 2rem;
             position: relative;
             transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             overflow: hidden;
-            height: 100%;
+            width: 100%;
             box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
             animation: cardSlideIn 0.8s ease both;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .pricing-card::before {
@@ -181,6 +190,24 @@
 
         .pricing-card:hover::after {
             transform: translateX(100%);
+        }
+
+        /* FIXED: Card content structure for proper alignment */
+        .card-header {
+            flex-shrink: 0;
+            text-align: center;
+        }
+
+        .card-body {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-footer {
+            flex-shrink: 0;
+            margin-top: auto;
+            padding-top: 2rem;
         }
 
         .popular-badge {
@@ -269,7 +296,6 @@
             font-weight: 800;
             color: white;
             margin-bottom: 1rem;
-            text-align: center;
             text-shadow: 0 2px 10px rgba(0,0,0,0.3);
         }
 
@@ -278,13 +304,11 @@
             margin-bottom: 2.5rem;
             font-size: 1rem;
             line-height: 1.6;
-            text-align: center;
             font-weight: 400;
         }
 
         .price-display {
-            text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 2rem;
             position: relative;
         }
 
@@ -311,8 +335,13 @@
             margin-top: 0.5rem;
         }
 
+        /* FIXED: Features list with consistent height */
         .features-list {
-            margin-bottom: 3rem;
+            flex-grow: 1;
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
         }
 
         .feature-item {
@@ -457,6 +486,10 @@
                 transform: none;
                 margin: 3rem 0;
             }
+            
+            .features-list {
+                min-height: auto;
+            }
         }
 
         @media (max-width: 767.98px) {
@@ -484,6 +517,10 @@
             
             .plan-icon {
                 font-size: 2rem;
+            }
+            
+            .features-list {
+                min-height: auto;
             }
         }
 
@@ -554,167 +591,191 @@
         <div class="row justify-content-center g-5">
             <!-- Basic Plan -->
             <div class="col-xl-4 col-lg-4 col-md-6 basic-plan">
-                <div class="pricing-card">
-                    <div class="plan-icon-wrapper">
-                        <div class="plan-icon-bg">
-                            <i class="bi bi-rocket-takeoff plan-icon"></i>
+                <div class="pricing-card-wrapper">
+                    <div class="pricing-card">
+                        <div class="card-header">
+                            <div class="plan-icon-wrapper">
+                                <div class="plan-icon-bg">
+                                    <i class="bi bi-rocket-takeoff plan-icon"></i>
+                                </div>
+                            </div>
+                            
+                            <h3 class="plan-name">Basic</h3>
+                            <p class="plan-description">Perfect for individuals and small projects just getting started on their journey</p>
+                            
+                            <div class="price-display">
+                                <div class="price-amount">
+                                    <span class="price-currency">$</span>9
+                                </div>
+                                <div class="price-period">per month</div>
+                            </div>
                         </div>
-                    </div>
-                    
-                    <h3 class="plan-name">Basic</h3>
-                    <p class="plan-description">Perfect for individuals and small projects just getting started on their journey</p>
-                    
-                    <div class="price-display">
-                        <div class="price-amount">
-                            <span class="price-currency">$</span>9
-                        </div>
-                        <div class="price-period">per month</div>
-                    </div>
 
-                    <div class="features-list">
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>5 Projects</span>
+                        <div class="card-body">
+                            <div class="features-list">
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>5 Projects</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>10GB Storage</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>Email Support</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>Basic Analytics</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>SSL Certificate</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>10GB Storage</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>Email Support</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>Basic Analytics</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>SSL Certificate</span>
+
+                        <div class="card-footer">
+                            <button class="btn cta-button">
+                                Get Started Now
+                            </button>
                         </div>
                     </div>
-
-                    <button class="btn cta-button">
-                        Get Started Now
-                    </button>
                 </div>
             </div>
 
             <!-- Standard Plan (Popular) -->
             <div class="col-xl-4 col-lg-4 col-md-6 standard-plan">
-                <div class="pricing-card">
-                    <div class="popular-badge">Most Popular</div>
-                    
-                    <div class="plan-icon-wrapper">
-                        <div class="plan-icon-bg">
-                            <i class="bi bi-lightning-charge-fill plan-icon"></i>
+                <div class="pricing-card-wrapper">
+                    <div class="pricing-card">
+                        <div class="popular-badge">Most Popular</div>
+                        
+                        <div class="card-header">
+                            <div class="plan-icon-wrapper">
+                                <div class="plan-icon-bg">
+                                    <i class="bi bi-lightning-charge-fill plan-icon"></i>
+                                </div>
+                            </div>
+                            
+                            <h3 class="plan-name">Standard</h3>
+                            <p class="plan-description">Ideal for growing businesses and professional teams ready to scale</p>
+                            
+                            <div class="price-display">
+                                <div class="price-amount">
+                                    <span class="price-currency">$</span>29
+                                </div>
+                                <div class="price-period">per month</div>
+                            </div>
                         </div>
-                    </div>
-                    
-                    <h3 class="plan-name">Standard</h3>
-                    <p class="plan-description">Ideal for growing businesses and professional teams ready to scale</p>
-                    
-                    <div class="price-display">
-                        <div class="price-amount">
-                            <span class="price-currency">$</span>29
-                        </div>
-                        <div class="price-period">per month</div>
-                    </div>
 
-                    <div class="features-list">
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>25 Projects</span>
+                        <div class="card-body">
+                            <div class="features-list">
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>25 Projects</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>100GB Storage</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>Priority Support</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>Advanced Analytics</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>Team Collaboration</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>API Access</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>Custom Integrations</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>100GB Storage</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>Priority Support</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>Advanced Analytics</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>Team Collaboration</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>API Access</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>Custom Integrations</span>
+
+                        <div class="card-footer">
+                            <button class="btn cta-button">
+                                Get Started Now
+                            </button>
                         </div>
                     </div>
-
-                    <button class="btn cta-button">
-                        Get Started Now
-                    </button>
                 </div>
             </div>
 
             <!-- Premium Plan -->
             <div class="col-xl-4 col-lg-4 col-md-6 premium-plan">
-                <div class="pricing-card">
-                    <div class="plan-icon-wrapper">
-                        <div class="plan-icon-bg">
-                            <i class="bi bi-gem plan-icon"></i>
+                <div class="pricing-card-wrapper">
+                    <div class="pricing-card">
+                        <div class="card-header">
+                            <div class="plan-icon-wrapper">
+                                <div class="plan-icon-bg">
+                                    <i class="bi bi-gem plan-icon"></i>
+                                </div>
+                            </div>
+                            
+                            <h3 class="plan-name">Premium</h3>
+                            <p class="plan-description">Ultimate solution for enterprises and organizations demanding excellence</p>
+                            
+                            <div class="price-display">
+                                <div class="price-amount">
+                                    <span class="price-currency">$</span>99
+                                </div>
+                                <div class="price-period">per month</div>
+                            </div>
                         </div>
-                    </div>
-                    
-                    <h3 class="plan-name">Premium</h3>
-                    <p class="plan-description">Ultimate solution for enterprises and organizations demanding excellence</p>
-                    
-                    <div class="price-display">
-                        <div class="price-amount">
-                            <span class="price-currency">$</span>99
-                        </div>
-                        <div class="price-period">per month</div>
-                    </div>
 
-                    <div class="features-list">
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>Unlimited Projects</span>
+                        <div class="card-body">
+                            <div class="features-list">
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>Unlimited Projects</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>1TB Storage</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>24/7 Phone Support</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>Custom Analytics</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>Advanced Team Tools</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>Full API Access</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>Priority Updates</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill feature-icon"></i>
+                                    <span>Dedicated Manager</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>1TB Storage</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>24/7 Phone Support</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>Custom Analytics</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>Advanced Team Tools</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>Full API Access</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>Priority Updates</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="bi bi-check-circle-fill feature-icon"></i>
-                            <span>Dedicated Manager</span>
+
+                        <div class="card-footer">
+                            <button class="btn cta-button">
+                                Get Started Now
+                            </button>
                         </div>
                     </div>
-
-                    <button class="btn cta-button">
-                        Get Started Now
-                    </button>
                 </div>
             </div>
         </div>
